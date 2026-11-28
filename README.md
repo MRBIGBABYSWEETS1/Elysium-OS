@@ -14,7 +14,7 @@ Use a Debian 13 (trixie) x86_64 build host with `live-build`, `debootstrap`, `xo
 
 ```sh
 sudo apt install live-build debootstrap xorriso squashfs-tools
-sudo ./scripts/build-iso.sh
+sudo bash ./scripts/build-iso.sh
 ```
 
 The resulting image is written to `build/elysium-os-amd64.hybrid.iso`.
