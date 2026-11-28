@@ -1,0 +1,33 @@
+{
+  "runtime": {
+    "name": "llama.cpp",
+    "mode": "local",
+    "api_base": "http://127.0.0.1:8080/v1",
+    "listen_address": "127.0.0.1",
+    "keep_model_loaded_by_default": false
+  },
+  "profiles": [
+    {
+      "id": "low-memory",
+      "model": "Qwen3-0.6B",
+      "quantization": "GGUF Q4_K_M",
+      "context_tokens": 4096,
+      "purpose": "Default candidate for older laptops with limited RAM. Validate tool-call accuracy before enabling actions."
+    },
+    {
+      "id": "balanced",
+      "model": "Qwen3-1.7B",
+      "quantization": "GGUF Q4_K_M",
+      "context_tokens": 4096,
+      "purpose": "Optional profile for laptops with more memory and patience for slower CPU inference."
+    }
+  ],
+  "policy": {
+    "model_weights_in_installer_iso": false,
+    "download_after_install_with_user_consent": true,
+    "network_required_for_first_model_download": true,
+    "assistant_can_run_arbitrary_shell": false,
+    "assistant_receives_root_password": false,
+    "write_actions_need_explicit_confirmation": true
+  }
+}

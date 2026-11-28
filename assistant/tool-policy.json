@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "execution_model": "typed-actions-only",
+  "never_expose": [
+    "arbitrary_shell",
+    "arbitrary_python",
+    "root_terminal",
+    "sudo_password",
+    "wifi_password",
+    "unrestricted_filesystem"
+  ],
+  "tools": [
+    {
+      "name": "system_summary",
+      "description": "Return CPU, memory, graphics device names, kernel version, and battery state.",
+      "access": "read-only",
+      "approval": false,
+      "allowed_sources": ["/proc", "/sys", "lspci"]
+    },
+    {
+      "name": "network_summary",
+      "description": "Return connection state, interface type, and signal strength when available. Never return saved secrets.",
+      "access": "read-only",
+      "approval": false,
+      "allowed_sources": ["NetworkManager D-Bus"]
+    },
+    {
+      "name": "available_package_choices",
+      "description": "List packages from the signed repositories that Elysium has reviewed for this device profile.",
+      "access": "read-only",
+      "approval": false,
+      "allowed_sources": ["APT package metadata"]
+    },
+    {
+      "name": "install_package_choice",
+      "description": "Install one package from the reviewed Elysium package catalog.",
+      "access": "system-write",
+      "approval": true,
+      "constraints": [
+        "Package identifier must exist in the reviewed catalog.",
+        "Display package name, source repository, and disk estimate before approval.",
+        "Execute through a narrow privileged helper after approval.",
+        "Never accept command-line fragments or repository URLs from the model."
+      ]
+    }
+  ]
+}

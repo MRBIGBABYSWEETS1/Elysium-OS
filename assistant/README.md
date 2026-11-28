@@ -1,0 +1,9 @@
+# Elysium local assistant
+
+The assistant is planned to run a small language model on the laptop, with no model server exposed beyond loopback. The first candidates are Qwen3 0.6B and 1.7B models through llama.cpp. The model files are downloaded after installation with Joseph's consent, rather than inflating the installer ISO. The smaller profile is the initial candidate for Intel x86_64 and AMD Ryzen 3 x86_64 laptops, but it must pass tool-call and latency checks before it can request actions. CPU compatibility and speed still need direct measurement on both families.
+
+The model is a planner and conversational layer, not a system administrator. Its tool list is deliberately small and typed. Read-only hardware and network checks do not need privilege. A package install can only refer to an item in an Elysium-reviewed catalog, and must show the exact package, repository, and estimated disk use before the person approves it. A separate privileged helper validates the request and asks the OS authorization service to perform it. No model-generated string is run as a command.
+
+The default model should unload after an idle period to return RAM to desktop applications. The chat UI must disclose when a request needs an internet connection, and must distinguish local model replies from downloaded package metadata. Wi-Fi credentials stay in NetworkManager and are never copied into a prompt or model log.
+
+See `model-profiles.json`, `system-prompt.txt`, `tool-policy.json`, and `tool-schema.json` for the first behavior and permission contract. `elysium_chat.py` connects to a local llama.cpp server, implements read-only hardware/network/package-catalog tools, and turns package requests into approval proposals. `action_gate.py` rejects unknown tools and arguments. No write action executes yet. The accompanying tests cover tool validation and model-call routing. This is not yet a finished or installed assistant.

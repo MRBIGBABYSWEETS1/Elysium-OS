@@ -1,0 +1,39 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "system_summary",
+      "description": "Read a limited summary of CPU, memory, graphics devices, kernel, and battery. No passwords or private files.",
+      "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "network_summary",
+      "description": "Read network connection status and interface type without returning saved credentials or the connection name.",
+      "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "available_package_choices",
+      "description": "List software packages reviewed for Elysium OS.",
+      "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "install_package_choice",
+      "description": "Propose installing one package from the reviewed Elysium catalog. This tool only creates an approval proposal and does not install anything.",
+      "parameters": {
+        "type": "object",
+        "properties": {"package_id": {"type": "string", "enum": ["firefox-esr", "vlc", "libreoffice-writer", "gimp", "htop"]}},
+        "required": ["package_id"],
+        "additionalProperties": false
+      }
+    }
+  }
+]
