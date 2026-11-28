@@ -1,0 +1,25 @@
+# Minimal desktop and live-session foundation.
+xfce4
+lightdm
+xserver-xorg
+network-manager
+network-manager-gnome
+calamares
+calamares-settings-debian
+
+# Firmware for common laptop networking and AMD graphics devices.
+firmware-linux
+firmware-iwlwifi
+firmware-amd-graphics
+firmware-misc-nonfree
+amd64-microcode
+intel-microcode
+
+# Diagnostics and usability.
+sudo
+curl
+ca-certificates
+pciutils
+usbutils
+mesa-utils
+xfce4-whiskermenu-plugin
