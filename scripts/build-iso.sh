@@ -34,6 +34,7 @@ lb config \
   --apt-recommends false \
   --apt-options "--yes -oAcquire::Retries=3" \
   --linux-flavours amd64 \
+  --linux-packages linux-image \
   --bootappend-live "boot=live components username=elysium hostname=elysium locales=en_US.UTF-8 keyboard-layouts=us console=tty0 console=ttyS0,115200n8"
 
 mkdir -p config
