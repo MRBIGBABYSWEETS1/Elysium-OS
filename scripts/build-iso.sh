@@ -29,6 +29,8 @@ lb config \
   --mirror-bootstrap http://deb.debian.org/debian \
   --mirror-chroot http://deb.debian.org/debian \
   --mirror-binary http://deb.debian.org/debian \
+  --mirror-chroot-security http://security.debian.org/debian-security \
+  --mirror-binary-security http://security.debian.org/debian-security \
   --apt-recommends false \
   --apt-options "--yes -oAcquire::Retries=3" \
   --linux-flavours amd64 \
